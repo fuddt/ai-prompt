@@ -1,0 +1,11 @@
+[package]
+name = "ai-prompt"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arboard = "3.4.0"
+clap = { version = "4.5.4", features = ["derive"] }
+crossterm = "0.27.0"
+ratatui = { version = "0.26.2", features = ["all-widgets"] }
+dirs = "5.0.1"
