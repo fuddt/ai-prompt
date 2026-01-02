@@ -152,12 +152,27 @@ impl App {
                                 restore_terminal()?; // Restore terminal before trying to print
                                 match selected_template.content() {
                                     Ok(content) => {
-                                        let mut clipboard = Clipboard::new().unwrap();
-                                        clipboard.set_text(content).unwrap();
-                                        println!(
-                                            "Copied '{}' template to clipboard!",
-                                            selected_template
-                                        );
+                                        println!("{}", content); // Print content to stdout for debugging
+                                        let mut clipboard = match Clipboard::new() {
+                                            Ok(clipboard) => clipboard,
+                                            Err(e) => {
+                                                eprintln!("Error creating clipboard: {}", e);
+                                                return Ok(());
+                                            }
+                                        };
+                                        match clipboard.set_text(content) {
+                                            Ok(_) => {
+                                                eprintln!(
+                                                    "Copied '{}' template to clipboard!",
+                                                    selected_template
+                                                );
+                                            }
+                                            Err(e) => {
+                                                eprintln!("Error setting clipboard text: {}", e);
+                                            }
+                                        };
+                                        // Add a short sleep to allow the clipboard to be set
+                                        std::thread::sleep(std::time::Duration::from_millis(100));
                                     }
                                     Err(e) => {
                                         eprintln!("Error reading template '{}': {}", selected_template, e);
